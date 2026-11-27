@@ -41,4 +41,13 @@ data class DiscordSettings(
 
     @SerializedName("world_change_channel_id")
     val worldChangeChannelId: String? = null,
+
+    @SerializedName("separate_death")
+    val separateDeath: Boolean = false,
+
+    @SerializedName("death_channel_id")
+    val deathChannelId: String? = null,
+
+    @SerializedName("death_embed_color")
+    val deathEmbedColor: Int = 0xFF0000,
 )

@@ -54,7 +54,7 @@ class Discord(val currentSettings: () -> Settings) {
     }
 
     enum class MinecraftToDiscordMessageType {
-        CHAT, JOIN, LEAVE, ADVANCEMENT, WORLD
+        CHAT, JOIN, LEAVE, ADVANCEMENT, WORLD, DEATH
     }
 
     data class MinecraftPlayerInfo(
@@ -87,6 +87,8 @@ class Discord(val currentSettings: () -> Settings) {
             MinecraftToDiscordMessageType.JOIN, MinecraftToDiscordMessageType.LEAVE -> if (config.separateJoinLeave) config.joinLeaveChannelId else null
             MinecraftToDiscordMessageType.ADVANCEMENT -> if (config.separateAdvancement) config.advancementChannelId else null
             MinecraftToDiscordMessageType.WORLD -> if (config.separateWorldChange) config.worldChangeChannelId else null
+            MinecraftToDiscordMessageType.DEATH -> if (config.separateDeath) config.deathChannelId else null
+            else -> config.chatChannelId
         }
         return id?.trim()?.takeIf { it.isNotEmpty() } ?: config.chatChannelId
     }
@@ -181,6 +183,16 @@ class Discord(val currentSettings: () -> Settings) {
             .setColor(0x1ABC9C)
             .build()
         sendMessageToDiscord(embed, getChannelIdForMessageType(MinecraftToDiscordMessageType.WORLD))
+    }
+
+    fun onPlayerDeath(player: ServerPlayer, deathMessage: String) {
+        if (!currentSettings().minecraft.announcePlayerDeath) return
+        val playerInfo = getMinecraftPlayerInfo(player.plainTextName)
+        val embed = EmbedBuilder().setTimestamp(Instant.now())
+            .setAuthor(deathMessage, playerInfo.namemcURL, playerInfo.mcheadsURL)
+            .setColor(currentSettings().discord.deathEmbedColor)
+            .build()
+        sendMessageToDiscord(embed, getChannelIdForMessageType(MinecraftToDiscordMessageType.DEATH))
     }
 
     fun onMinecraftMessage(player: Player, message: String) {

@@ -7,6 +7,7 @@ import dev.notpseudo.discordmc.minecraft.listeners.GameChatListener
 import dev.notpseudo.discordmc.minecraft.listeners.PlayerJoinLeaveListener
 import dev.notpseudo.discordmc.minecraft.listeners.PlayerWorldListener
 import dev.notpseudo.discordmc.minecraft.listeners.PlayerAdvancementListener
+import dev.notpseudo.discordmc.minecraft.listeners.PlayerDeathListener
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 import net.minecraft.resources.Identifier
@@ -42,6 +43,7 @@ object DiscordMC : ModInitializer {
         GameChatListener(discord).register()
         PlayerJoinLeaveListener(discord).register()
         PlayerWorldListener(discord).register()
+		PlayerDeathListener(discord).register()
 
 		LOGGER.info("DiscordMC listeners registered.")
 	}

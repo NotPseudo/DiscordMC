@@ -17,4 +17,7 @@ data class MinecraftSettings(
 
     @SerializedName("show_player_world")
     val showPlayerWorld: Boolean = false,
+
+    @SerializedName("announce_player_death")
+    val announcePlayerDeath: Boolean = false,
 )
